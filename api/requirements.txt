@@ -1,0 +1,21 @@
+# Web Framework
+flask==3.0.0
+flask-cors==4.0.0
+functions-framework==3.5.0
+
+# Authentication
+PyJWT==2.8.0
+
+# Google Gemini AI (latest SDK)
+google-genai
+
+# Data Models
+pydantic==2.10.4
+
+# Utilities
+python-dotenv==1.0.0
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+

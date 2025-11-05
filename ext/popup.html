@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Validator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Header -->
+    <header class="header">
+      <h1>🔍 SEO Validator</h1>
+    </header>
+
+    <!-- Preview State -->
+    <div class="preview hidden" id="preview">
+      <h2 class="section-heading">📄 Article Preview</h2>
+      <div class="preview-item">
+        <strong>Title:</strong>
+        <span id="previewTitle">...</span>
+      </div>
+      <div class="preview-item">
+        <strong>Tags:</strong>
+        <span id="previewTags">...</span>
+      </div>
+      <div class="preview-item">
+        <strong>Synopsis:</strong>
+        <span id="previewSynopsis">...</span>
+      </div>
+      <div class="preview-item">
+        <strong>Content:</strong>
+        <span id="previewContent">...</span>
+      </div>
+      <button class="btn-primary" id="startAnalyzeBtn">
+        Analyze Article
+      </button>
+    </div>
+
+    <!-- Analyzing State -->
+    <div class="analyzing hidden" id="analyzing">
+      <div class="analyzing-content">
+        <div class="spinner"></div>
+        <h2>⏳ Analysis in Progress</h2>
+        <p class="status-text">Initializing analysis...</p>
+        <p class="helper-text">
+          AI analysis may take 20 seconds to 5 minutes depending on content complexity.
+        </p>
+        <p class="helper-text">
+          You can close this popup. We'll notify you when complete.
+        </p>
+        <p class="helper-text-small">
+          Analysis cannot be cancelled once started.
+        </p>
+      </div>
+    </div>
+
+    <!-- Locked State -->
+    <div class="locked hidden" id="locked">
+      <div class="locked-content">
+        <h2>⚠️ Analysis Already Running</h2>
+        <p>An analysis is already in progress for another article.</p>
+        <div class="locked-details" id="lockedDetails"></div>
+        <p class="helper-text">
+          Please wait for it to complete (usually 10-30 seconds).
+        </p>
+      </div>
+    </div>
+
+    <!-- Loading State (for initial data extraction) -->
+    <div class="loading hidden" id="loading">
+      <div class="spinner"></div>
+      <p>Loading article data...</p>
+    </div>
+
+    <!-- Error State -->
+    <div class="error hidden" id="error">
+      <p class="error-message"></p>
+      <button id="retryBtn">Try Again</button>
+    </div>
+
+    <!-- Results -->
+    <div class="results hidden" id="results">
+      
+      <!-- Overall Score -->
+      <div class="score-card">
+        <div class="score-circle">
+          <span class="score-value" id="score">--</span>
+        </div>
+        <p class="score-label" id="scoreLabel">Analyzing...</p>
+      </div>
+
+      <!-- Quick Wins -->
+      <div class="quick-wins-section" id="quickWinsSection">
+        <h3>🎯 Quick Wins</h3>
+        <div id="quickWinsList"></div>
+      </div>
+
+      <!-- Categories -->
+      <div class="categories-container" id="categoriesContainer">
+        <!-- Categories will be dynamically inserted here -->
+      </div>
+
+      <!-- Actions -->
+      <div class="results-actions">
+        <button class="btn-secondary" id="newSessionBtn">
+          🔄 New Session
+        </button>
+        <button class="btn-primary" id="analyzeBtn">Re-analyze</button>
+      </div>
+
+      <!-- Full Report Button -->
+      <div class="results-actions secondary-actions">
+        <button class="btn-report" id="openReportBtn">
+          📄 Open Full Report
+        </button>
+      </div>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
+

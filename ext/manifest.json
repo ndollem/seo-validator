@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "SEO Article Validator",
+  "version": "1.0.0",
+  "description": "AI-powered SEO article analysis",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://*/",
+    "https://*/"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "img/favicon-16x16.png",
+      "48": "img/android-icon-48x48.png",
+      "128": "img/apple-icon-120x120.png"
+    }
+  },
+  "icons": {
+    "16": "img/favicon-16x16.png",
+    "48": "img/android-icon-48x48.png",
+    "128": "img/apple-icon-120x120.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+
